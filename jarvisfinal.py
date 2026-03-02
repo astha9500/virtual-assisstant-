@@ -106,14 +106,14 @@ def sendEmail(to,content):
         server = smtplib.SMTP('smtp.gmail.com',587)
         server.ehlo()
         server.starttls()
-        server.login('mishrasuyash40@gmail.com','wtvs qbrp blid vyrh')
-        server.sendmail('mishrasuyash40@gmail.com',to,content)
+        server.login('YOUR_EMAIL@gmail.com', 'YOUR_APP_PASSWORD') # Put your email and app password here
+        server.sendmail('YOUR_EMAIL@gmail.com', to, content)
         server.close()
 
     # for news updates
 
 def news():
-        main_url = 'http://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=d7b88e855d314f8890bcfab354005fd8'
+        main_url = 'http://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=YOUR_NEWS_API_KEY' # Put your News API key here
 
         main_page = requests.get(main_url).json()
         #print main_page
@@ -414,7 +414,7 @@ class MainThread(QThread):
                 try:
                     speak("What should I say?")
                     content = self.takeCommand().lower()
-                    to = "mishrasuyash40@gmail.com"
+                    to = "YOUR_DESTINATION_EMAIL@gmail.com" # Put recipient email here
                     sendEmail(to,content)
                     speak("Email has been sent to suyash")
                 
@@ -506,7 +506,7 @@ class MainThread(QThread):
                 geo_data = geo_requests.json()
                 print(geo_data)
                 city = geo_data['city']
-                api_key = "3100d29eeeacaaf341829c70e3662b28"
+                api_key = "YOUR_API_KEY_HERE"  # Put your OpenWeatherMap API key here
                 city_name = city
                 url = f"http://api.openweathermap.org/data/2.5/weather?q={city_name}&appid={api_key}"
                 response = requests.get(url)
