@@ -42,6 +42,9 @@ from PyQt5.QtGui import *
 from PyQt5.QtWidgets import *
 from PyQt5.uic import loadUiType
 from final import Ui_MainWindow
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 os.environ["QT_AUTO_SCREEN_SCALE_FACTOR"] = "1"
@@ -106,14 +109,16 @@ def sendEmail(to,content):
         server = smtplib.SMTP('smtp.gmail.com',587)
         server.ehlo()
         server.starttls()
-        server.login('YOUR_EMAIL@gmail.com', 'YOUR_APP_PASSWORD') # Put your email and app password here
-        server.sendmail('YOUR_EMAIL@gmail.com', to, content)
+        # Ensure your EMAIL and APP_PASSWORD are set correctly in your .env file
+        server.login(os.environ.get('GMAIL_USER'), os.environ.get('GMAIL_APP_PASSWORD')) 
+        server.sendmail(os.environ.get('GMAIL_USER'), to, content)
         server.close()
 
     # for news updates
 
 def news():
-        main_url = 'http://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=YOUR_NEWS_API_KEY' # Put your News API key here
+        news_api_key = os.environ.get('NEWS_API_KEY')
+        main_url = f'http://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey={news_api_key}' 
 
         main_page = requests.get(main_url).json()
         #print main_page
@@ -414,7 +419,7 @@ class MainThread(QThread):
                 try:
                     speak("What should I say?")
                     content = self.takeCommand().lower()
-                    to = "YOUR_DESTINATION_EMAIL@gmail.com" # Put recipient email here
+                    to = os.environ.get('GMAIL_USER') # Sending email to yourself as per original logic
                     sendEmail(to,content)
                     speak("Email has been sent to suyash")
                 
@@ -506,7 +511,7 @@ class MainThread(QThread):
                 geo_data = geo_requests.json()
                 print(geo_data)
                 city = geo_data['city']
-                api_key = "YOUR_API_KEY_HERE"  # Put your OpenWeatherMap API key here
+                api_key = os.environ.get('OPENWEATHERMAP_API_KEY')
                 city_name = city
                 url = f"http://api.openweathermap.org/data/2.5/weather?q={city_name}&appid={api_key}"
                 response = requests.get(url)
