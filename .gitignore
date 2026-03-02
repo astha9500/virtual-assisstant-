@@ -1,0 +1,24 @@
+# Build directories
+build/
+dist/
+__pycache__/
+
+# Executables
+*.exe
+*.pkg
+*.app
+
+# Large files
+*.pptx
+*.mp4
+*.gif
+*.suo
+
+# Virtual env
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
