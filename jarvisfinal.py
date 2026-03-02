@@ -215,7 +215,7 @@ class MainThread(QThread):
                 speak("hello mam, how are you, I hope you will be fine, I will not disturb you both more, you guys can talk, I have some task to doo, bye bye")
             
             elif "who made you" in self.query or "who created you" in self.query:
-                speak("I have been created by Vertika Sood.")
+                speak("I have been created by Astha Mishra.")
 
             elif "thank" in self.query:
                 speak("Its my pleasure mam, I am always there for your help")
@@ -224,7 +224,7 @@ class MainThread(QThread):
                 speak("Hello mam, is there any thing that I can do")
 
             elif"who are you" in self.query or "what are you" in self.query:
-                speak("I am Jarvis 1 point o, I am virtual voice assistant for windows, I have beed developed by Vertika Sood to automate some basic task in pc")
+                speak("I am Jarvis 1 point o, I am virtual voice assistant for windows, I have beed developed by Astha Mishra to automate some basic task in pc")
 
             elif"I love you" in self.query:
                 speak("Sorry I am not a human, But I am taken by Veronica")
@@ -254,7 +254,7 @@ class MainThread(QThread):
                 speak("So, before moving forward there is an question")
                 pyautogui.keyDown('enter')
                 pyautogui.keyUp('enter')
-                speak("That, Who am I ? So My good name is Jarvis and I have been developed by Vertika Sood")
+                speak("That, Who am I ? So My good name is Jarvis and I have been developed by Astha Mishra")
                 speak("By the name of Jarvis, I know you might have got the idea")
                 pyautogui.keyDown('enter')
                 pyautogui.keyUp('enter')

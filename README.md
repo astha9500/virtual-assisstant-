@@ -32,7 +32,3 @@ pip install pyttsx3 SpeechRecognition opencv-python requests wikipedia pywhatkit
    python jarvisfinal.py
    ```
 4. Click on the "Run" button in the GUI to start the assistant's listening thread. The assistant will wake up on hearing keywords like "wake up" or "good".
-
-## Credits
-
-Developed by Vertika Sood and team to implement a functional rational agent as a helpful virtual assistant on Windows.
